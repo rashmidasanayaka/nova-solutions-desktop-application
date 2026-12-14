@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import lk.ijse.view.RecordTable?>
+
+<VBox xmlns="http://javafx.com/javafx/13"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="lk.ijse.controller.MasterDataController"
+      spacing="16.0" styleClass="master-data-page">
+    <HBox alignment="CENTER_LEFT" spacing="12.0">
+        <VBox spacing="4.0">
+            <Label fx:id="sectionDescriptionLabel" text="Manage shop records" styleClass="card-label" />
+            <Label text="Search records, then use the row actions to edit or remove one." styleClass="small-muted" />
+        </VBox>
+        <Region HBox.hgrow="ALWAYS" />
+        <Button fx:id="newRecordButton" text="New Record" onAction="#newRecord" styleClass="button-primary" />
+    </HBox>
+
+    <HBox fx:id="statsRow" spacing="14.0" styleClass="stats-row" />
+
+    <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="search-row">
+        <TextField fx:id="searchField" promptText="Search records..." HBox.hgrow="ALWAYS" styleClass="text-input" />
+        <Button fx:id="searchButton" text="Search" onAction="#searchRecords" styleClass="button-secondary" />
+    </HBox>
+
+    <Label fx:id="statusLabel" wrapText="true" styleClass="form-message" />
+
+    <VBox spacing="0.0" styleClass="content-card records-card">
+        <HBox alignment="CENTER_LEFT" styleClass="panel-heading">
+            <Label text="Saved Records" styleClass="panel-title" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="recordCountLabel" text="0 records" styleClass="small-muted" />
+        </HBox>
+        <RecordTable fx:id="recordsTable" minHeight="240.0" VBox.vgrow="ALWAYS" />
+    </VBox>
+</VBox>

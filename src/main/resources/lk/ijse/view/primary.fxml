@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.image.ImageView?>
+
+<BorderPane xmlns="http://javafx.com/javafx/13"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="lk.ijse.controller.PrimaryController"
+            styleClass="app-root">
+    <left>
+        <VBox prefWidth="235.0" styleClass="sidebar">
+            <VBox spacing="2.0" styleClass="brand-block">
+                <Label text="NOVA" styleClass="brand-name" />
+                <Label text="MOBILE SOLUTIONS" styleClass="brand-caption" />
+            </VBox>
+
+            <VBox fx:id="navigationMenu" spacing="5.0" styleClass="navigation-menu">
+                <Button fx:id="dashboardButton" text="Dashboard" onAction="#openPage" styleClass="nav-button" />
+                <Button text="Customers" onAction="#openPage" styleClass="nav-button" />
+                <Button text="Suppliers" onAction="#openPage" styleClass="nav-button" />
+                <Button text="Categories" onAction="#openPage" styleClass="nav-button" />
+                <Button text="Products" onAction="#openPage" styleClass="nav-button" />
+                <Button text="Inventory" onAction="#openPage" styleClass="nav-button" />
+                <Button text="Purchases" onAction="#openPage" styleClass="nav-button" />
+                <Button text="Sales" onAction="#openPage" styleClass="nav-button" />
+                <Button text="Repairs" onAction="#openPage" styleClass="nav-button" />
+                <Button text="Payments" onAction="#openPage" styleClass="nav-button" />
+                <Button text="Invoices" onAction="#openPage" styleClass="nav-button" />
+                <Button text="Employees" onAction="#openPage" styleClass="nav-button" />
+                <Button text="Reports" onAction="#openPage" styleClass="nav-button" />
+                <Button text="Notifications" onAction="#openPage" styleClass="nav-button" />
+                <Button text="Settings" onAction="#openPage" styleClass="nav-button" />
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS" />
+            <Button fx:id="signOutButton" text="Sign Out" onAction="#signOut" maxWidth="Infinity" styleClass="signout-button" />
+        </VBox>
+    </left>
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="18.0" styleClass="top-bar">
+            <Label text="Nova Mobile POS &amp; Shop Manager" styleClass="app-title" />
+            <Region HBox.hgrow="ALWAYS" />
+            <VBox alignment="CENTER_RIGHT" spacing="3.0">
+                <Label fx:id="accountNameLabel" text="Employee" styleClass="account-title" />
+                <Label fx:id="accountRoleLabel" text="Role" styleClass="account-subtitle" />
+            </VBox>
+            <ImageView fx:id="headerProfileImage" fitWidth="38.0" fitHeight="38.0" preserveRatio="true" styleClass="account-icon" />
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="0.0" styleClass="main-area">
+            <HBox alignment="CENTER_LEFT" spacing="16.0" styleClass="page-heading">
+                <VBox spacing="5.0">
+                    <Label fx:id="pageTitle" text="Dashboard Overview" styleClass="page-title" />
+                    <Label fx:id="pageSubtitle" text="Shop activity and quick links" styleClass="page-subtitle" />
+                </VBox>
+                <Region HBox.hgrow="ALWAYS" />
+                <Button fx:id="newRepairButton" text="New Repair" onAction="#openNewRepair" styleClass="button-secondary" />
+                <Button fx:id="quickSaleButton" text="Quick Sale" onAction="#openQuickSale" styleClass="button-primary" />
+            </HBox>
+
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="main-scroll">
+                <content>
+                    <StackPane styleClass="page-stack">
+                        <VBox fx:id="dashboardPage" styleClass="dashboard-page">
+                            <fx:include fx:id="dashboardContent" source="dashboard.fxml" />
+                        </VBox>
+
+                        <VBox fx:id="placeholderPage" alignment="CENTER" spacing="12.0"
+                              visible="false" managed="false" styleClass="placeholder-page">
+                            <Label fx:id="placeholderTitle" text="Project section" styleClass="placeholder-title" />
+                            <Label fx:id="placeholderMessage" wrapText="true" text="This section is not available for the current account."
+                                   styleClass="placeholder-message" />
+                        </VBox>
+
+                        <VBox fx:id="masterDataPage" visible="false" managed="false">
+                            <fx:include fx:id="masterDataContent" source="master-data.fxml" />
+                        </VBox>
+
+                        <VBox fx:id="inventoryPage" visible="false" managed="false">
+                            <fx:include fx:id="inventoryContent" source="inventory.fxml" />
+                        </VBox>
+
+                        <VBox fx:id="purchasesPage" visible="false" managed="false">
+                            <fx:include fx:id="purchasesContent" source="purchases.fxml" />
+                        </VBox>
+
+                        <VBox fx:id="salesPage" visible="false" managed="false">
+                            <fx:include fx:id="salesContent" source="sales.fxml" />
+                        </VBox>
+
+                        <VBox fx:id="repairsPage" visible="false" managed="false">
+                            <fx:include fx:id="repairsContent" source="repairs.fxml" />
+                        </VBox>
+
+                        <VBox fx:id="paymentsPage" visible="false" managed="false">
+                            <fx:include fx:id="paymentsContent" source="payments.fxml" />
+                        </VBox>
+
+                        <VBox fx:id="invoicesPage" visible="false" managed="false">
+                            <fx:include fx:id="invoicesContent" source="invoices.fxml" />
+                        </VBox>
+
+                        <VBox fx:id="notificationsPage" visible="false" managed="false">
+                            <fx:include fx:id="notificationsContent" source="notifications.fxml" />
+                        </VBox>
+
+                        <VBox fx:id="reportsPage" visible="false" managed="false">
+                            <fx:include fx:id="reportsContent" source="reports.fxml" />
+                        </VBox>
+
+                        <VBox fx:id="settingsPage" visible="false" managed="false">
+                            <fx:include fx:id="settingsContent" source="settings.fxml" />
+                        </VBox>
+                    </StackPane>
+                </content>
+            </ScrollPane>
+        </VBox>
+    </center>
+</BorderPane>

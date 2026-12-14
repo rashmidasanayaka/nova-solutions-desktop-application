@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.PieChart?>
+<VBox xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="lk.ijse.controller.DashboardController" spacing="18.0" styleClass="dashboard-page">
+    <Label fx:id="statusLabel" wrapText="true" styleClass="form-message" />
+    <HBox spacing="14.0" styleClass="summary-row">
+        <VBox spacing="10.0" HBox.hgrow="ALWAYS" styleClass="summary-card">
+            <HBox alignment="CENTER_LEFT" spacing="10"><StackPane styleClass="record-stat-icon-badge stat-badge-green"><Label fx:id="salesIcon" /></StackPane><Label text="Today's Sales" styleClass="card-label" /></HBox>
+            <Label fx:id="salesValue" text="Rs. 0.00" styleClass="metric-value" />
+            <Label text="Completed sales today" styleClass="card-hint" />
+        </VBox>
+        <VBox spacing="10.0" HBox.hgrow="ALWAYS" styleClass="summary-card">
+            <HBox alignment="CENTER_LEFT" spacing="10"><StackPane styleClass="record-stat-icon-badge stat-badge-blue"><Label fx:id="transactionsIcon" /></StackPane><Label text="Transactions Today" styleClass="card-label" /></HBox>
+            <Label fx:id="transactionsValue" text="0" styleClass="metric-value" />
+            <Label text="Completed customer sales" styleClass="card-hint" />
+        </VBox>
+        <VBox spacing="10.0" HBox.hgrow="ALWAYS" styleClass="summary-card">
+            <HBox alignment="CENTER_LEFT" spacing="10"><StackPane styleClass="record-stat-icon-badge stat-badge-amber"><Label fx:id="repairsIcon" /></StackPane><Label text="Pending Repairs" styleClass="card-label" /></HBox>
+            <Label fx:id="pendingRepairsValue" text="0" styleClass="metric-value" />
+            <Label text="Tickets awaiting handover" styleClass="card-hint" />
+        </VBox>
+        <VBox spacing="10.0" HBox.hgrow="ALWAYS" styleClass="summary-card">
+            <HBox alignment="CENTER_LEFT" spacing="10"><StackPane styleClass="record-stat-icon-badge stat-badge-red"><Label fx:id="inventoryIcon" /></StackPane><Label text="Low-Stock Products" styleClass="card-label" /></HBox>
+            <Label fx:id="lowStockValue" text="0" styleClass="metric-value" />
+            <Label text="At or below reorder level" styleClass="card-hint" />
+        </VBox>
+        <VBox spacing="10.0" HBox.hgrow="ALWAYS" styleClass="summary-card">
+            <HBox alignment="CENTER_LEFT" spacing="10"><StackPane styleClass="record-stat-icon-badge stat-badge-blue"><Label fx:id="customersIcon" /></StackPane><Label text="Total Customers" styleClass="card-label" /></HBox>
+            <Label fx:id="customerCountValue" text="0" styleClass="metric-value" />
+            <Label text="Registered customer records" styleClass="card-hint" />
+        </VBox>
+    </HBox>
+    <HBox spacing="16.0" styleClass="dashboard-charts-row">
+        <VBox spacing="0.0" HBox.hgrow="ALWAYS" styleClass="content-card dashboard-panel">
+            <HBox alignment="CENTER_LEFT" styleClass="panel-heading"><Label text="Sales Trend" styleClass="panel-title" /><Region HBox.hgrow="ALWAYS" /><Label text="Last 7 days" styleClass="small-muted" /></HBox>
+            <LineChart fx:id="salesChart" prefHeight="245.0" animated="false" createSymbols="true" legendVisible="false" styleClass="dashboard-chart"><xAxis><CategoryAxis label="Date" /></xAxis><yAxis><NumberAxis label="Sales (Rs.)" forceZeroInRange="true" /></yAxis></LineChart>
+        </VBox>
+        <VBox spacing="0.0" prefWidth="390.0" styleClass="content-card dashboard-panel">
+            <HBox alignment="CENTER_LEFT" styleClass="panel-heading"><Label text="Repairs by Status" styleClass="panel-title" /></HBox>
+            <PieChart fx:id="repairsChart" prefHeight="245.0" animated="false" styleClass="dashboard-chart" />
+        </VBox>
+    </HBox>
+    <HBox spacing="16.0" styleClass="dashboard-lower-row">
+        <VBox spacing="0.0" HBox.hgrow="ALWAYS" styleClass="content-card dashboard-panel">
+            <HBox alignment="CENTER_LEFT" styleClass="panel-heading">
+                <Label text="Recent Sales" styleClass="panel-title" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label text="Latest 6 transactions" styleClass="small-muted" />
+            </HBox>
+            <VBox fx:id="recentSalesList" VBox.vgrow="ALWAYS" />
+        </VBox>
+        <VBox spacing="14.0" prefWidth="390.0" styleClass="right-panels">
+            <VBox spacing="0.0" styleClass="content-card dashboard-panel">
+                <HBox alignment="CENTER_LEFT" styleClass="panel-heading"><Label text="Repairs In Progress" styleClass="panel-title" /></HBox>
+                <VBox fx:id="repairsList" />
+            </VBox>
+            <VBox spacing="0.0" styleClass="content-card dashboard-panel">
+                <HBox alignment="CENTER_LEFT" styleClass="panel-heading"><Label text="Low-Stock Alerts" styleClass="panel-title" /></HBox>
+                <VBox fx:id="lowStockList" />
+            </VBox>
+        </VBox>
+    </HBox>
+</VBox>

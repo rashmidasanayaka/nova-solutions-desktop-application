@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/13"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="lk.ijse.controller.LoginController"
+            styleClass="login-root">
+    <center>
+        <VBox alignment="CENTER" styleClass="login-background">
+            <VBox maxWidth="430.0" spacing="18.0" styleClass="login-card">
+                <VBox spacing="5.0">
+                    <Label text="NOVA MOBILE SOLUTIONS" styleClass="login-brand" />
+                    <Label text="Welcome back" styleClass="login-title" />
+                    <Label text="Sign in to manage the shop" styleClass="login-subtitle" />
+                </VBox>
+
+                <VBox fx:id="loginForm" spacing="12.0">
+                    <VBox spacing="6.0">
+                        <Label text="Username" styleClass="field-label" />
+                        <TextField fx:id="loginUsernameField" promptText="Enter your username" styleClass="text-input" />
+                    </VBox>
+                    <VBox spacing="6.0">
+                        <Label text="Password" styleClass="field-label" />
+                        <StackPane>
+                            <PasswordField fx:id="loginPasswordField" promptText="Enter your password" styleClass="text-input" />
+                            <TextField fx:id="loginPasswordVisibleField" promptText="Enter your password"
+                                       visible="false" managed="false" styleClass="text-input" />
+                        </StackPane>
+                    </VBox>
+                    <CheckBox fx:id="showLoginPasswordCheck" text="Show password"
+                              onAction="#toggleLoginPassword" styleClass="show-password-check" />
+                    <Button fx:id="loginButton" text="Sign In" onAction="#signIn" maxWidth="Infinity" styleClass="button-primary" />
+                    <Button fx:id="firstManagerButton" text="Set up the first manager account"
+                            onAction="#showFirstManagerForm" visible="false" managed="false"
+                            maxWidth="Infinity" styleClass="text-button" />
+                    <Button text="Register account" onAction="#showRegistrationForm"
+                            maxWidth="Infinity" styleClass="text-button" />
+                </VBox>
+
+                <VBox fx:id="firstManagerForm" spacing="12.0" visible="false" managed="false">
+                    <Label text="First-time setup" styleClass="setup-heading" />
+                    <Label text="Create the manager account for this shop." styleClass="login-subtitle" />
+                    <VBox spacing="6.0">
+                        <Label text="Manager name" styleClass="field-label" />
+                        <TextField fx:id="managerNameField" promptText="Full name" styleClass="text-input" />
+                    </VBox>
+                    <VBox spacing="6.0">
+                        <Label text="NIC" styleClass="field-label" />
+                        <TextField fx:id="managerNicField" promptText="Employee NIC" styleClass="text-input" />
+                    </VBox>
+                    <VBox spacing="6.0">
+                        <Label text="Username" styleClass="field-label" />
+                        <TextField fx:id="newUsernameField" promptText="Choose a username" styleClass="text-input" />
+                    </VBox>
+                    <VBox spacing="6.0">
+                        <Label text="Password" styleClass="field-label" />
+                        <StackPane>
+                            <PasswordField fx:id="newPasswordField" promptText="At least 8 characters" styleClass="text-input" />
+                            <TextField fx:id="newPasswordVisibleField" promptText="At least 8 characters"
+                                       visible="false" managed="false" styleClass="text-input" />
+                        </StackPane>
+                    </VBox>
+                    <VBox spacing="6.0">
+                        <Label text="Confirm password" styleClass="field-label" />
+                        <StackPane>
+                            <PasswordField fx:id="confirmPasswordField" promptText="Enter the password again" styleClass="text-input" />
+                            <TextField fx:id="confirmPasswordVisibleField" promptText="Enter the password again"
+                                       visible="false" managed="false" styleClass="text-input" />
+                        </StackPane>
+                    </VBox>
+                    <CheckBox fx:id="showSetupPasswordsCheck" text="Show passwords"
+                              onAction="#toggleSetupPasswords" styleClass="show-password-check" />
+                    <Button text="Create Manager Account" onAction="#createFirstManager"
+                            maxWidth="Infinity" styleClass="button-primary" />
+                    <Button text="Back to sign in" onAction="#showLoginForm"
+                            maxWidth="Infinity" styleClass="text-button" />
+                </VBox>
+
+                <VBox fx:id="registrationForm" spacing="10.0" visible="false" managed="false">
+                    <Label text="Register account" styleClass="setup-heading" />
+                    <Label text="Create an employee login account." styleClass="login-subtitle" />
+                    <VBox spacing="5.0">
+                        <Label text="Full name" styleClass="field-label" />
+                        <TextField fx:id="registerNameField" promptText="Employee name" styleClass="text-input" />
+                    </VBox>
+                    <VBox spacing="5.0">
+                        <Label text="NIC" styleClass="field-label" />
+                        <TextField fx:id="registerNicField" promptText="Employee NIC" styleClass="text-input" />
+                    </VBox>
+                    <VBox spacing="5.0">
+                        <Label text="Job title" styleClass="field-label" />
+                        <TextField fx:id="registerJobTitleField" promptText="Employee job title" styleClass="text-input" />
+                    </VBox>
+                    <VBox spacing="5.0">
+                        <Label text="Role" styleClass="field-label" />
+                        <ComboBox fx:id="registerRoleField" maxWidth="Infinity" styleClass="text-input">
+                            <items>
+                                <FXCollections fx:factory="observableArrayList">
+                                    <String fx:value="Sales Employee" />
+                                    <String fx:value="Inventory Assistant" />
+                                    <String fx:value="Repair Technician" />
+                                    <String fx:value="Cashier" />
+                                    <String fx:value="System Operator" />
+                                </FXCollections>
+                            </items>
+                        </ComboBox>
+                    </VBox>
+                    <VBox spacing="5.0">
+                        <Label text="Username" styleClass="field-label" />
+                        <TextField fx:id="registerUsernameField" promptText="Choose a username" styleClass="text-input" />
+                    </VBox>
+                    <VBox spacing="5.0">
+                        <Label text="Password" styleClass="field-label" />
+                        <StackPane>
+                            <PasswordField fx:id="registerPasswordField" promptText="At least 8 characters" styleClass="text-input" />
+                            <TextField fx:id="registerPasswordVisibleField" promptText="At least 8 characters"
+                                       visible="false" managed="false" styleClass="text-input" />
+                        </StackPane>
+                    </VBox>
+                    <VBox spacing="5.0">
+                        <Label text="Confirm password" styleClass="field-label" />
+                        <StackPane>
+                            <PasswordField fx:id="registerConfirmPasswordField" promptText="Enter the password again" styleClass="text-input" />
+                            <TextField fx:id="registerConfirmPasswordVisibleField" promptText="Enter the password again"
+                                       visible="false" managed="false" styleClass="text-input" />
+                        </StackPane>
+                    </VBox>
+                    <CheckBox fx:id="showRegisterPasswordsCheck" text="Show passwords"
+                              onAction="#toggleRegisterPasswords" styleClass="show-password-check" />
+                    <Button text="Create Account" onAction="#registerAccount"
+                            maxWidth="Infinity" styleClass="button-primary" />
+                    <Button text="Back to sign in" onAction="#showLoginForm"
+                            maxWidth="Infinity" styleClass="text-button" />
+                </VBox>
+
+                <Label fx:id="messageLabel" wrapText="true" styleClass="form-message" />
+                <HBox alignment="CENTER_LEFT" spacing="6.0" styleClass="login-footer">
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label text="Nova Mobile Solutions" styleClass="small-muted" />
+                </HBox>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

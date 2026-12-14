@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import lk.ijse.view.RecordTable?>
+
+<VBox xmlns="http://javafx.com/javafx/13"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="lk.ijse.controller.InventoryController"
+      spacing="16.0" styleClass="master-data-page">
+    <HBox alignment="CENTER_LEFT" spacing="12.0">
+        <VBox spacing="4.0">
+            <Label text="Review product quantities and low-stock levels." styleClass="card-label" />
+            <Label text="Stock adjustments are recorded in inventory history." styleClass="small-muted" />
+        </VBox>
+        <Region HBox.hgrow="ALWAYS" />
+    </HBox>
+
+    <HBox fx:id="statsRow" spacing="14.0" styleClass="stats-row" />
+
+    <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="search-row">
+        <TextField fx:id="searchField" promptText="Search product name, code, or category..."
+                   HBox.hgrow="ALWAYS" styleClass="text-input" />
+        <CheckBox fx:id="lowStockOnlyCheck" text="Low stock only" styleClass="form-checkbox" />
+        <Button fx:id="searchButton" text="Search" onAction="#searchInventory" styleClass="button-secondary" />
+    </HBox>
+
+    <Label fx:id="statusLabel" wrapText="true" styleClass="form-message" />
+
+    <VBox spacing="0.0" styleClass="content-card records-card">
+        <HBox alignment="CENTER_LEFT" styleClass="panel-heading">
+            <Label text="Inventory" styleClass="panel-title" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="recordCountLabel" text="0 products" styleClass="small-muted" />
+        </HBox>
+        <RecordTable fx:id="inventoryTable" minHeight="240.0" VBox.vgrow="ALWAYS" />
+    </VBox>
+</VBox>

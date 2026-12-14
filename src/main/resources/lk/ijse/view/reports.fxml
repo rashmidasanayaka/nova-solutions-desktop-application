@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import lk.ijse.view.RecordTable?>
+<VBox xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="lk.ijse.controller.ReportsController" spacing="16.0" styleClass="master-data-page">
+    <HBox alignment="CENTER_LEFT" spacing="10.0">
+        <VBox spacing="4.0"><Label text="Review sales, stock, purchases, repairs, and payments." styleClass="card-label" />
+            <Label text="Choose a period and export the report as a PDF." styleClass="small-muted" /></VBox>
+        <Region HBox.hgrow="ALWAYS" />
+        <Button fx:id="exportButton" text="Export PDF" onAction="#exportPdf" styleClass="button-secondary" />
+    </HBox>
+    <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="search-row">
+        <ComboBox fx:id="reportChoice" promptText="Report type" prefWidth="150.0" styleClass="text-input" />
+        <DatePicker fx:id="fromDatePicker" promptText="From date" />
+        <DatePicker fx:id="toDatePicker" promptText="To date" />
+        <Button fx:id="generateButton" text="Generate" onAction="#generateReport" styleClass="button-primary" />
+    </HBox>
+    <HBox fx:id="statsRow" spacing="14.0" styleClass="stats-row" />
+    <VBox spacing="0.0" styleClass="content-card dashboard-panel">
+        <HBox alignment="CENTER_LEFT" styleClass="panel-heading"><Label text="Report chart" styleClass="panel-title" /></HBox>
+        <BarChart fx:id="reportChart" prefHeight="230.0" animated="false" legendVisible="false" styleClass="dashboard-chart"><xAxis><CategoryAxis label="Group" /></xAxis><yAxis><NumberAxis label="Total / count" forceZeroInRange="true" /></yAxis></BarChart>
+    </VBox>
+    <Label fx:id="statusLabel" wrapText="true" styleClass="form-message" />
+    <VBox spacing="0.0" styleClass="content-card records-card">
+        <HBox alignment="CENTER_LEFT" styleClass="panel-heading"><Label text="Report Preview" styleClass="panel-title" />
+            <Region HBox.hgrow="ALWAYS" /><Label fx:id="recordCountLabel" text="0 rows" styleClass="small-muted" /></HBox>
+        <RecordTable fx:id="reportTable" minHeight="240.0" VBox.vgrow="ALWAYS" />
+    </VBox>
+</VBox>

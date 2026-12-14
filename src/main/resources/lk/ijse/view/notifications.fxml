@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import lk.ijse.view.RecordTable?>
+<VBox xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="lk.ijse.controller.NotificationsController" spacing="16.0" styleClass="master-data-page">
+    <HBox alignment="CENTER_LEFT" spacing="10.0">
+        <VBox spacing="4.0"><Label text="Repair and payment email notifications." styleClass="card-label" />
+            <Label text="Messages are queued when a customer has an email address." styleClass="small-muted" /></VBox>
+        <Region HBox.hgrow="ALWAYS" />
+        <Button fx:id="retryButton" text="Retry failed" onAction="#retryFailed" styleClass="button-secondary" />
+        <Button fx:id="sendButton" text="Send queued" onAction="#sendQueued" styleClass="button-primary" />
+    </HBox>
+    <HBox fx:id="statsRow" spacing="14.0" styleClass="stats-row" />
+    <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="search-row">
+        <TextField fx:id="searchField" promptText="Search email, subject, or status..." HBox.hgrow="ALWAYS" styleClass="text-input" />
+        <Button fx:id="searchButton" text="Search" onAction="#searchNotifications" styleClass="button-secondary" />
+    </HBox>
+    <Label fx:id="statusLabel" wrapText="true" styleClass="form-message" />
+    <VBox spacing="0.0" styleClass="content-card records-card">
+        <HBox alignment="CENTER_LEFT" styleClass="panel-heading"><Label text="Email Outbox" styleClass="panel-title" />
+            <Region HBox.hgrow="ALWAYS" /><Label fx:id="recordCountLabel" text="0 notifications" styleClass="small-muted" /></HBox>
+        <RecordTable fx:id="notificationsTable" minHeight="240.0" VBox.vgrow="ALWAYS" />
+    </VBox>
+</VBox>
